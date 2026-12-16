@@ -8,16 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./assets/poster/hero-bg.jpg">
+  <link rel="preload" as="image" href="./assets/img/hero-bg.jpg">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body class="intro-active">
 
   <!-- ===================== ИНТРО-ЗАСТАВКА (мгновенный старт музыки по клику) ===================== -->
   <div class="intro-gate" id="intro-gate" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-    <video class="intro-gate__video" autoplay muted loop playsinline preload="auto" poster="./assets/poster/hero-bg.jpg" aria-hidden="true">
-      <source src="./assets/video/hero-bg.mp4" type="video/mp4">
-    </video>
+    <img class="intro-gate__bg motion-img motion-img--hero" src="./assets/img/hero-bg.jpg" alt="" aria-hidden="true">
     <div class="intro-gate__shade" aria-hidden="true"></div>
 
     <div class="intro-gate__content">
@@ -97,12 +95,11 @@
 
   <main>
 
-    <!-- ===================== БЛОК 1. HERO НА ФОНЕ ВИДЕО + 4 ЯЧЕЙКИ РЕШЕНИЯ ===================== -->
+    <!-- ===================== БЛОК 1. HERO НА ФОНЕ HD-АРТА + 4 АНИМИРОВАННЫЕ ЯЧЕЙКИ ===================== -->
     <section class="hero-x" aria-labelledby="hero-title">
-      <video class="hero-x__video loop-video" autoplay muted loop playsinline preload="auto" poster="./assets/poster/hero-bg.jpg" aria-hidden="true">
-        <source src="./assets/video/hero-bg.mp4" type="video/mp4">
-      </video>
+      <img class="hero-x__bg motion-img motion-img--hero" src="./assets/img/hero-bg.jpg" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
       <div class="hero-x__shade" aria-hidden="true"></div>
+      <div class="hero-x__aurora" aria-hidden="true"></div>
 
       <div class="container hero-x__inner">
         <div class="hero-x__copy">
@@ -130,12 +127,11 @@
           </div>
         </div>
 
-        <!-- 4 анимированные видео-ячейки: Факт → Причина → Решение → Быстрый эффект -->
+        <!-- 4 анимированные оптические ячейки: Проблема → Корень → Решение → Результат -->
         <div class="story-grid" aria-label="Суть, причина и решение за 10 секунд">
           <article class="story-cell story-cell--problem stagger" style="--i:4" data-tilt>
-            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/problem.jpg" aria-hidden="true">
-              <source src="./assets/video/problem.mp4" type="video/mp4">
-            </video>
+            <img class="story-cell__img motion-img motion-img--a" src="./assets/img/problem.jpg" alt="" aria-hidden="true" decoding="async">
+            <div class="img-sheen" style="--sheen-delay: 0s" aria-hidden="true"></div>
             <div class="story-cell__body">
               <span class="story-cell__step">01 · Проблема</span>
               <strong class="story-cell__num" data-count="8.6667" data-format="hm">8 ч 40 мин</strong>
@@ -145,9 +141,8 @@
           </article>
 
           <article class="story-cell story-cell--cause stagger" style="--i:5" data-tilt>
-            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/cause.jpg" aria-hidden="true">
-              <source src="./assets/video/cause.mp4" type="video/mp4">
-            </video>
+            <img class="story-cell__img motion-img motion-img--b" src="./assets/img/cause.jpg" alt="" aria-hidden="true" decoding="async">
+            <div class="img-sheen" style="--sheen-delay: 1.8s" aria-hidden="true"></div>
             <div class="story-cell__body">
               <span class="story-cell__step">02 · Корень срыва</span>
               <strong class="story-cell__num" data-count="8.9" data-format="mult">×8,9</strong>
@@ -157,9 +152,8 @@
           </article>
 
           <article class="story-cell story-cell--solution stagger" style="--i:6" data-tilt>
-            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/solution.jpg" aria-hidden="true">
-              <source src="./assets/video/solution.mp4" type="video/mp4">
-            </video>
+            <img class="story-cell__img motion-img motion-img--c" src="./assets/img/solution.jpg" alt="" aria-hidden="true" decoding="async">
+            <div class="img-sheen img-sheen--dark" style="--sheen-delay: 3.6s" aria-hidden="true"></div>
             <div class="story-cell__body">
               <span class="story-cell__step">03 · Решение</span>
               <strong class="story-cell__num" data-count="12" data-format="int" data-suffix=" чел.">12 чел.</strong>
@@ -169,9 +163,8 @@
           </article>
 
           <article class="story-cell story-cell--result stagger" style="--i:7" data-tilt>
-            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/result.jpg" aria-hidden="true">
-              <source src="./assets/video/result.mp4" type="video/mp4">
-            </video>
+            <img class="story-cell__img motion-img motion-img--d" src="./assets/img/result.jpg" alt="" aria-hidden="true" decoding="async">
+            <div class="img-sheen" style="--sheen-delay: 5.4s" aria-hidden="true"></div>
             <div class="story-cell__body">
               <span class="story-cell__step">04 · Быстрый эффект</span>
               <strong class="story-cell__num" data-count="39" data-format="int" data-prefix="~" data-suffix="%">~39%</strong>
@@ -190,9 +183,8 @@
       <div class="container">
         <div class="flow-card" data-reveal>
           <div class="flow-card__media" data-tilt>
-            <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/routing.jpg" aria-hidden="true">
-              <source src="./assets/video/routing.mp4" type="video/mp4">
-            </video>
+            <img class="motion-img motion-img--b" src="./assets/img/routing.jpg" alt="Восходящие оптические террасы потока NovaSkill" decoding="async" loading="lazy">
+            <div class="img-sheen" style="--sheen-delay: 1s" aria-hidden="true"></div>
             <span class="flow-card__media-tag">Поток ×1,9 · 7/7</span>
             <div class="art-frame__glare" aria-hidden="true"></div>
           </div>
@@ -280,12 +272,11 @@
 
           <div class="card card--elevated card--stack" data-reveal>
             <div class="media-tile" data-tilt>
-              <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/funnel.jpg" aria-hidden="true">
-                <source src="./assets/video/funnel.mp4" type="video/mp4">
-              </video>
+              <img class="motion-img motion-img--a" src="./assets/img/funnel.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy">
+              <div class="img-sheen" style="--sheen-delay: 2.2s" aria-hidden="true"></div>
               <div class="media-tile__overlay">
                 <svg viewBox="0 0 88 88" width="74" height="74" aria-hidden="true">
-                  <circle cx="44" cy="44" r="34" fill="rgba(255,255,255,0.86)" stroke="#E2E8F0" stroke-width="10"/>
+                  <circle cx="44" cy="44" r="34" fill="rgba(255,255,255,0.88)" stroke="#E2E8F0" stroke-width="10"/>
                   <circle class="svg-ring-sweep" cx="44" cy="44" r="34" fill="none" stroke="#0F7B55" stroke-width="10" stroke-dasharray="83.3 213.6" stroke-linecap="round" transform="rotate(-90 44 44)"/>
                   <text x="44" y="49" text-anchor="middle" fill="#0F172A" font-size="16.5" font-weight="800" font-family="Manrope, sans-serif">39%</text>
                 </svg>
@@ -338,9 +329,8 @@
         <div class="two-col">
           <div class="card card--elevated card--stack" data-reveal>
             <div class="media-tile media-tile--wide" data-tilt>
-              <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/outsource.jpg" aria-hidden="true">
-                <source src="./assets/video/outsource.mp4" type="video/mp4">
-              </video>
+              <img class="motion-img motion-img--d" src="./assets/img/outsource.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy">
+              <div class="img-sheen" style="--sheen-delay: 3.1s" aria-hidden="true"></div>
               <div class="media-tile__caption">
                 <span class="badge badge--danger">Факт подрядчика</span>
                 <strong>12 в штате · 9,2 в смене (76,7%) · 57 ч/день при норме 48 ч</strong>
@@ -438,9 +428,8 @@
 
         <div class="formula-row" data-reveal>
           <div class="media-tile media-tile--formula" data-tilt>
-            <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/schedule.jpg" aria-hidden="true">
-              <source src="./assets/video/schedule.mp4" type="video/mp4">
-            </video>
+            <img class="motion-img motion-img--c" src="./assets/img/schedule.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy">
+            <div class="img-sheen" style="--sheen-delay: 1.4s" aria-hidden="true"></div>
             <span class="flow-card__media-tag">7/7 · скользящий 5/2</span>
             <div class="art-frame__glare" aria-hidden="true"></div>
           </div>
@@ -542,13 +531,11 @@
       </div>
     </section>
 
-    <!-- ===================== БЛОК 6. РЕШЕНИЕ, KPI ПРИЁМКИ И ПЛАН НА ФОНЕ ВИДЕО ===================== -->
+    <!-- ===================== БЛОК 6. РЕШЕНИЕ, KPI ПРИЁМКИ И ПЛАН НА ФОНЕ 12 ПРИЗМ ===================== -->
     <section class="section" id="decision" aria-labelledby="decision-title">
       <div class="container">
         <div class="decision-x" data-reveal>
-          <video class="decision-x__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/solution.jpg" aria-hidden="true">
-            <source src="./assets/video/solution.mp4" type="video/mp4">
-          </video>
+          <img class="decision-x__bg motion-img motion-img--hero" src="./assets/img/solution.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy">
           <div class="decision-x__shade" aria-hidden="true"></div>
 
           <div class="decision-x__content">
@@ -560,7 +547,6 @@
               <button type="button" class="btn btn--light btn--lg" data-open-modal="recommendation">Показать рекомендацию</button>
             </div>
 
-            <!-- Прикладная панель «Сейчас → Цель» для приёмки КД -->
             <div class="target-kpis" aria-label="Контрольные KPI перехода: сейчас на аутсорсе против цели своего отдела">
               <div class="target-kpi">
                 <span>1-е касание (горячие)</span>
@@ -607,7 +593,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>NovaSkill · Интерактивный отчёт для коммерческого директора</span>
-      <span>Данные кейса: июнь–август 2026 · 3D-вставки: Nano Banana</span>
+      <span>Данные кейса: июнь–август 2026 · 3D-иллюстрации: Nano Banana</span>
     </div>
   </footer>
 
@@ -616,9 +602,8 @@
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__panel" role="document">
       <div class="modal__hero">
-        <video class="loop-video" autoplay muted loop playsinline preload="none" poster="./assets/poster/solution.jpg" aria-hidden="true">
-          <source src="./assets/video/solution.mp4" type="video/mp4">
-        </video>
+        <img class="motion-img motion-img--c" src="./assets/img/solution.jpg" alt="" aria-hidden="true" decoding="async">
+        <div class="img-sheen img-sheen--dark" style="--sheen-delay: 0.5s" aria-hidden="true"></div>
         <div class="modal__hero-shade" aria-hidden="true"></div>
         <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>

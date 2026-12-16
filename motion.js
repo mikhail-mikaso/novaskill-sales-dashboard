@@ -125,32 +125,6 @@ window.NovaMotion = (function () {
     });
   }
 
-  /* Автопауза видеоциклов вне экрана для плавной работы и экономии батареи */
-  function initVideoPlayback() {
-    const videos = Array.from(document.querySelectorAll('video.loop-video'));
-    if (!videos.length) return;
-    if (prefersReduced) {
-      videos.forEach((v) => v.pause());
-      return;
-    }
-
-    if (typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const v = entry.target;
-          if (entry.isIntersecting) {
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    videos.forEach((v) => obs.observe(v));
-  }
-
   /* Каскадные появления секций при скролле */
   function initScrollReveals() {
     const items = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -202,14 +176,16 @@ window.NovaMotion = (function () {
     const closeGate = (withMusic) => {
       if (gate.classList.contains('is-hidden')) return;
       gate.classList.add('is-hidden');
-      document.body.classList.remove('intro-active');
+      requestAnimationFrame(() => {
+        document.body.classList.remove('intro-active');
+      });
 
       if (withMusic && sound) {
         sound.playIntro();
         sound.startMusic();
         window.dispatchEvent(new CustomEvent('novasound:sync', { detail: { playing: true } }));
       }
-      setTimeout(() => runCountersInside(document.querySelector('.hero-x')), 140);
+      setTimeout(() => runCountersInside(document.querySelector('.hero-x')), 160);
     };
 
     // URL-параметр ?nointro=1 для мгновенного открытия без заставки
@@ -248,7 +224,6 @@ window.NovaMotion = (function () {
   function init() {
     initIntroGate();
     initTiltFrames();
-    initVideoPlayback();
     initScrollReveals();
   }
 
