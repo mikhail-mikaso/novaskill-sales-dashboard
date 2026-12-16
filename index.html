@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSkill — свой отдел продаж вместо аутсорса: решение за 30 секунд</title>
+  <meta name="description" content="Прикладной интерактивный отчёт для коммерческого директора NovaSkill: диагностика аутсорса, расчёт штата 6/1 и 5/2, схема смен и план перехода.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/poster/hero-bg.jpg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="intro-active">
+
+  <!-- ===================== ИНТРО-ЗАСТАВКА (мгновенный старт музыки по клику) ===================== -->
+  <div class="intro-gate" id="intro-gate" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <video class="intro-gate__video" autoplay muted loop playsinline preload="auto" poster="./assets/poster/hero-bg.jpg" aria-hidden="true">
+      <source src="./assets/video/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="intro-gate__shade" aria-hidden="true"></div>
+
+    <div class="intro-gate__content">
+      <span class="intro-gate__eyebrow"><i class="live-dot live-dot--emerald"></i>NovaSkill · Отчёт для коммерческого директора · Лето 2026</span>
+      <h1 id="intro-title" class="intro-gate__title">
+        <span class="intro-line">Свой отдел продаж</span>
+        <span class="intro-line intro-line--accent">вместо аутсорса?</span>
+      </h1>
+      <p class="intro-gate__sub">Факты, расчёт штата, схема вечерних смен и план перехода — за&nbsp;30&nbsp;секунд.</p>
+
+      <div class="intro-gate__ticker" aria-hidden="true">
+        <span><b>×1,9</b> рост потока</span>
+        <span><b>8 ч 40 м</b> до ответа</span>
+        <span><b>12 чел.</b> (5/2) — решение</span>
+      </div>
+
+      <div class="intro-gate__actions">
+        <button type="button" class="intro-play" id="intro-play">
+          <span class="intro-play__ring" aria-hidden="true"></span>
+          <span class="intro-play__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 3.5L14 9L5 14.5V3.5Z" fill="currentColor"/></svg>
+          </span>
+          Открыть со звуком
+        </button>
+        <button type="button" class="intro-skip" id="intro-skip">Без звука</button>
+      </div>
+      <p class="intro-gate__hint">Нажмите для запуска фонового саундтрека и тактильных эффектов</p>
+    </div>
+  </div>
+
+  <!-- ===================== ВЕРХНЯЯ ПАНЕЛЬ ===================== -->
+  <header class="topbar" id="top">
+    <div class="container topbar__inner">
+      <a href="#top" class="brand" aria-label="NovaSkill — к началу отчёта">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B5BFD"/>
+                <stop offset="100%" stop-color="#1E36B8"/>
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="7" fill="url(#brandGrad)"/>
+            <path d="M6.5 17V7L12.2 13.5V7M12.2 17L17.4 7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">NovaSkill</span>
+        <span class="brand__sep" aria-hidden="true"></span>
+        <span class="brand__tag">Отчёт для КД · Июнь–август 2026</span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Разделы отчёта">
+        <a href="#dynamics">Поток</a>
+        <a href="#funnel">Воронка</a>
+        <a href="#outsource">Аутсорс</a>
+        <a href="#staffing">Штат</a>
+        <a href="#decision">Решение</a>
+      </nav>
+
+      <div class="topbar__controls">
+        <div class="audio-pill" role="group" aria-label="Музыка и звуки интерфейса">
+          <button type="button" class="audio-btn" id="music-toggle" aria-pressed="false" title="Фоновая музыка">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="audio-btn__text">Музыка</span>
+          </button>
+          <button type="button" class="audio-btn audio-btn--icon is-active" id="sfx-toggle" aria-pressed="true" aria-label="Звуки интерфейса" title="Звуки кликов и слайдера">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 6H5.2L8.8 3V13L5.2 10H2.5V6Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+              <path class="sfx-wave" d="M11.3 5.5C12.2 6.4 12.6 7.2 12.6 8C12.6 8.8 12.2 9.6 11.3 10.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" data-open-modal="recommendation">Показать рекомендацию</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== БЛОК 1. HERO НА ФОНЕ ВИДЕО + 4 ЯЧЕЙКИ РЕШЕНИЯ ===================== -->
+    <section class="hero-x" aria-labelledby="hero-title">
+      <video class="hero-x__video loop-video" autoplay muted loop playsinline preload="auto" poster="./assets/poster/hero-bg.jpg" aria-hidden="true">
+        <source src="./assets/video/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-x__shade" aria-hidden="true"></div>
+
+      <div class="container hero-x__inner">
+        <div class="hero-x__copy">
+          <span class="hero-x__eyebrow stagger" style="--i:0">
+            <i class="live-dot live-dot--emerald"></i>
+            CRM · Телефония · Платформа курса · Режим 7/7
+          </span>
+          <h2 id="hero-title" class="hero-x__title stagger" style="--i:1">
+            Переходить на свой отдел продаж?
+            <span class="text-gradient">Да — 12&nbsp;менеджеров (5/2) за&nbsp;6–8&nbsp;недель</span>
+          </h2>
+          <p class="hero-x__lead stagger" style="--i:2">
+            За лето поток вырос почти вдвое (<b>92 → 176</b> тёплых, <b>9 → 18</b> горячих в день), а подрядчик отвечает через <b>8&nbsp;ч 40&nbsp;мин</b>. При той же численности (<b>12&nbsp;чел.</b>) своя команда с&nbsp;вечерним перекрытием закрывает прайм и&nbsp;защищает <b>~39%</b> оплат.
+          </p>
+          <div class="hero-x__actions stagger" style="--i:3">
+            <button type="button" class="btn btn--primary btn--lg" data-open-modal="recommendation">
+              Показать рекомендацию
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a href="#staffing" class="btn btn--glass btn--lg">Расчёт штата и смен</a>
+            <button type="button" class="sound-chip" id="hero-music-cta" aria-pressed="false">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="hero-music-label">Включить саундтрек</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 анимированные видео-ячейки: Факт → Причина → Решение → Быстрый эффект -->
+        <div class="story-grid" aria-label="Суть, причина и решение за 10 секунд">
+          <article class="story-cell story-cell--problem stagger" style="--i:4" data-tilt>
+            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/problem.jpg" aria-hidden="true">
+              <source src="./assets/video/problem.mp4" type="video/mp4">
+            </video>
+            <div class="story-cell__body">
+              <span class="story-cell__step">01 · Проблема</span>
+              <strong class="story-cell__num" data-count="8.6667" data-format="hm">8 ч 40 мин</strong>
+              <p>медиана 1-го касания; за 15 мин отвечают <b>6%</b>, на <b>65%</b> сообщений — только бот</p>
+            </div>
+            <div class="art-frame__glare" aria-hidden="true"></div>
+          </article>
+
+          <article class="story-cell story-cell--cause stagger" style="--i:5" data-tilt>
+            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/cause.jpg" aria-hidden="true">
+              <source src="./assets/video/cause.mp4" type="video/mp4">
+            </video>
+            <div class="story-cell__body">
+              <span class="story-cell__step">02 · Корень срыва</span>
+              <strong class="story-cell__num" data-count="8.9" data-format="mult">×8,9</strong>
+              <p>вечерняя плотность потока: <b>64%</b> заявок в <b>18:30–22:30</b> (~31/ч против ~3,5/ч днём)</p>
+            </div>
+            <div class="art-frame__glare" aria-hidden="true"></div>
+          </article>
+
+          <article class="story-cell story-cell--solution stagger" style="--i:6" data-tilt>
+            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/solution.jpg" aria-hidden="true">
+              <source src="./assets/video/solution.mp4" type="video/mp4">
+            </video>
+            <div class="story-cell__body">
+              <span class="story-cell__step">03 · Решение</span>
+              <strong class="story-cell__num" data-count="12" data-format="int" data-suffix=" чел.">12 чел.</strong>
+              <p>свой отдел, скользящий <b>5/2</b> (явка 85%) и вечерняя смена <b>14:00–23:00</b></p>
+            </div>
+            <div class="art-frame__glare" aria-hidden="true"></div>
+          </article>
+
+          <article class="story-cell story-cell--result stagger" style="--i:7" data-tilt>
+            <video class="story-cell__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/result.jpg" aria-hidden="true">
+              <source src="./assets/video/result.mp4" type="video/mp4">
+            </video>
+            <div class="story-cell__body">
+              <span class="story-cell__step">04 · Быстрый эффект</span>
+              <strong class="story-cell__num" data-count="39" data-format="int" data-prefix="~" data-suffix="%">~39%</strong>
+              <p>всех оплат дают <b>9,3%</b> горячих заявок — забираем их первыми с <b>SLA ≤ 15 мин</b></p>
+            </div>
+            <div class="art-frame__glare" aria-hidden="true"></div>
+          </article>
+        </div>
+      </div>
+
+      <a href="#dynamics" class="scroll-cue" aria-label="Перейти к данным"><span></span></a>
+    </section>
+
+    <!-- ===================== БЛОК 2. ПОТОК (МАКСИМАЛЬНО КОМПАКТНО) — Интерактив №1 ===================== -->
+    <section class="section section--tight" id="dynamics" aria-labelledby="dynamics-title">
+      <div class="container">
+        <div class="flow-card" data-reveal>
+          <div class="flow-card__media" data-tilt>
+            <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/routing.jpg" aria-hidden="true">
+              <source src="./assets/video/routing.mp4" type="video/mp4">
+            </video>
+            <span class="flow-card__media-tag">Поток ×1,9 · 7/7</span>
+            <div class="art-frame__glare" aria-hidden="true"></div>
+          </div>
+
+          <div class="flow-card__main">
+            <div class="flow-card__head">
+              <div>
+                <span class="section-eyebrow">01 · Поток и пики</span>
+                <h2 id="dynamics-title" class="flow-card__title">Рост вдвое за лето + пик запуска до 690 контактов</h2>
+              </div>
+              <div class="segmented segmented--sm" role="group" aria-label="Выбор месяца" id="period-switcher">
+                <button type="button" class="segmented__btn" data-period="june" aria-pressed="false">Июнь</button>
+                <button type="button" class="segmented__btn" data-period="july" aria-pressed="false">Июль</button>
+                <button type="button" class="segmented__btn is-active" data-period="august" aria-pressed="true">Август</button>
+              </div>
+            </div>
+
+            <div class="flow-card__grid">
+              <div class="flow-kpis" aria-live="polite">
+                <div class="flow-kpi">
+                  <span>Тёплых / день</span>
+                  <strong id="kpi-warm-val" data-num-val="176">176</strong>
+                  <em class="badge badge--info" id="kpi-warm-delta">+91% к июню</em>
+                </div>
+                <div class="flow-kpi">
+                  <span>Горячих / день</span>
+                  <strong id="kpi-hot-val" data-num-val="18">18</strong>
+                  <em class="badge badge--ok" id="kpi-hot-delta">+100% к июню</em>
+                </div>
+                <div class="flow-kpi">
+                  <span>Тёплых на 1 горячую</span>
+                  <strong id="kpi-ratio-val" data-num-val="9.78">9,8 : 1</strong>
+                  <em class="flow-kpi__meta" id="kpi-period-tag">Август 2026</em>
+                </div>
+                <div class="flow-kpi">
+                  <span>Полных оплат / день</span>
+                  <strong id="kpi-paid-val" data-num-val="20.06">~20,1</strong>
+                  <em class="flow-kpi__meta" id="kpi-paid-split">12,3 тёпл. + 7,7 гор.</em>
+                </div>
+              </div>
+
+              <div class="flow-chart">
+                <div class="chart-wrap" id="dynamics-chart" role="img" aria-label="Контакты и горячие заявки в день за июнь, июль, август и в дни живого запуска"></div>
+              </div>
+            </div>
+
+            <div class="evening-strip" aria-label="Распределение по суткам: 36% за 20 часов и 64% с 18:30 до 22:30">
+              <div class="evening-strip__bar">
+                <i class="evening-strip__rest">36% · 20 ч (~3,5/ч)</i>
+                <i class="evening-strip__prime">64% · 18:30–22:30 (~31/ч · ×8,9)</i>
+              </div>
+              <p class="flow-card__note" id="period-note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== БЛОК 3. ВОРОНКА И РЫЧАГ ВЫРУЧКИ — Интерактив №2 ===================== -->
+    <section class="section section--tinted" id="funnel" aria-labelledby="funnel-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-eyebrow">02 · Воронка и цена задержки</span>
+            <h2 id="funnel-title" class="section-title">Горячие заявки платят в 6,1 раза чаще тёплых</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Тип обращений в воронке" id="funnel-switcher">
+            <button type="button" class="segmented__btn is-active" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
+            <button type="button" class="segmented__btn" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
+          </div>
+        </div>
+
+        <div class="two-col two-col--asymmetric">
+          <div class="card card--elevated" data-reveal>
+            <div class="card__head">
+              <div>
+                <h3 class="card__title" id="funnel-card-title">Воронка: тёплые контакты (из 100)</h3>
+                <p class="card__sub" id="funnel-card-badge">Массовый поток · 176/день в августе</p>
+              </div>
+              <span class="mono-pill" id="funnel-final-rate">7% полных оплат</span>
+            </div>
+            <div class="funnel-visual" id="funnel-bars" aria-live="polite"></div>
+            <p class="card__note" id="funnel-insight" aria-live="polite"></p>
+          </div>
+
+          <div class="card card--elevated card--stack" data-reveal>
+            <div class="media-tile" data-tilt>
+              <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/funnel.jpg" aria-hidden="true">
+                <source src="./assets/video/funnel.mp4" type="video/mp4">
+              </video>
+              <div class="media-tile__overlay">
+                <svg viewBox="0 0 88 88" width="74" height="74" aria-hidden="true">
+                  <circle cx="44" cy="44" r="34" fill="rgba(255,255,255,0.86)" stroke="#E2E8F0" stroke-width="10"/>
+                  <circle class="svg-ring-sweep" cx="44" cy="44" r="34" fill="none" stroke="#0F7B55" stroke-width="10" stroke-dasharray="83.3 213.6" stroke-linecap="round" transform="rotate(-90 44 44)"/>
+                  <text x="44" y="49" text-anchor="middle" fill="#0F172A" font-size="16.5" font-weight="800" font-family="Manrope, sans-serif">39%</text>
+                </svg>
+                <div>
+                  <strong>9,3% потока дают ~39% оплат</strong>
+                  <span>18 горячих (из 194 заявок августа) приносят ~7,7 из ~20,1 полных оплат в день</span>
+                </div>
+              </div>
+              <div class="art-frame__glare" aria-hidden="true"></div>
+            </div>
+
+            <div class="compare-table" role="table" aria-label="Сравнение конверсий тёплых и горячих обращений">
+              <div class="compare-table__row compare-table__row--head" role="row">
+                <span role="columnheader">Этап (из 100 шт.)</span>
+                <span role="columnheader">Тёплые</span>
+                <span role="columnheader">Горячие</span>
+              </div>
+              <div class="compare-table__row" role="row">
+                <span role="cell">Начали диалог</span><span role="cell" class="num">64</span><span role="cell" class="num num--strong">82</span>
+              </div>
+              <div class="compare-table__row" role="row">
+                <span role="cell">Заказ / предоплата</span><span role="cell" class="num">18</span><span role="cell" class="num num--strong">61</span>
+              </div>
+              <div class="compare-table__row compare-table__row--accent" role="row">
+                <span role="cell">Полная оплата за 14 дн.</span><span role="cell" class="num">7</span><span role="cell" class="num num--emerald">43</span>
+              </div>
+              <div class="compare-table__row" role="row">
+                <span role="cell">Доходимость из заказа</span><span role="cell" class="num">38,9%</span><span role="cell" class="num num--strong">70,5%</span>
+              </div>
+            </div>
+
+            <div class="action-strip">
+              <strong>Прикладной вывод:</strong> отделить очередь из <b>18</b> горячих заявок и убрать автоответ без перехвата — потеря 18 из 100 горячих до старта диалога напрямую режет кассу.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== БЛОК 4. ДИАГНОСТИКА АУТСОРСА + БЫСТРЫЕ РЫЧАГИ ===================== -->
+    <section class="section" id="outsource" aria-labelledby="outsource-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-eyebrow">03 · Диагностика аутсорса</span>
+            <h2 id="outsource-title" class="section-title">Перерасход +19% часов при срыве скорости ответа</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card card--elevated card--stack" data-reveal>
+            <div class="media-tile media-tile--wide" data-tilt>
+              <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/outsource.jpg" aria-hidden="true">
+                <source src="./assets/video/outsource.mp4" type="video/mp4">
+              </video>
+              <div class="media-tile__caption">
+                <span class="badge badge--danger">Факт подрядчика</span>
+                <strong>12 в штате · 9,2 в смене (76,7%) · 57 ч/день при норме 48 ч</strong>
+              </div>
+              <div class="art-frame__glare" aria-hidden="true"></div>
+            </div>
+
+            <div class="chip-metrics">
+              <div class="chip-metric"><strong data-count="96" data-format="int">96</strong><span>попыток звонка / чел.</span></div>
+              <div class="chip-metric"><strong data-count="118" data-format="int">118</strong><span>сообщений / чел.</span></div>
+              <div class="chip-metric"><strong data-count="128" data-format="int" data-suffix=" мин">128 мин</strong><span>~1,3 мин/попытка с гудками</span></div>
+              <div class="chip-metric"><strong data-count="6.2" data-format="dec1" data-suffix=" ч">6,2 ч</strong><span>активности / чел.</span></div>
+            </div>
+
+            <div class="paradox-box">
+              <div class="paradox-bars">
+                <div class="paradox-row">
+                  <span>Нужно потоку</span>
+                  <div class="paradox-track"><i class="paradox-fill paradox-fill--need grow-bar" style="--w: 78%"></i></div>
+                  <strong>48 ч/д</strong>
+                </div>
+                <div class="paradox-row">
+                  <span>Активность аутсорса</span>
+                  <div class="paradox-track"><i class="paradox-fill paradox-fill--out grow-bar" style="--w: 93%"></i></div>
+                  <strong>57 ч/д</strong>
+                </div>
+              </div>
+              <p class="paradox-box__text"><b>+9 ч/день (+19%) перерасхода:</b> 1,3 мин на попытку звонка с гудками — смены уходят на недозвоны остывшим лидам вне окна 18:30–22:30.</p>
+            </div>
+          </div>
+
+          <div class="card card--elevated card--stack" data-reveal>
+            <div class="card__head">
+              <div>
+                <h3 class="card__title">Скорость первого касания (SLA)</h3>
+                <p class="card__sub">Фактическое ожидание клиента после вебинара</p>
+              </div>
+              <span class="badge badge--danger">Критично</span>
+            </div>
+
+            <div class="sla-gauge-card">
+              <div class="sla-gauge-wrap">
+                <svg viewBox="0 0 180 104" width="164" height="96" aria-hidden="true">
+                  <path d="M 18 92 A 72 72 0 0 1 162 92" fill="none" stroke="#F1DADA" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M 18 92 A 72 72 0 0 1 32 49" fill="none" stroke="#0F7B55" stroke-width="13" stroke-linecap="round"/>
+                  <path class="svg-gauge-arc" d="M 40 40 A 72 72 0 0 1 158 76" fill="none" stroke="#DC2626" stroke-width="13" stroke-linecap="round"/>
+                  <circle class="gauge-pulse" cx="158" cy="76" r="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+                  <text x="90" y="74" text-anchor="middle" fill="#DC2626" font-size="22" font-weight="800" font-family="Manrope, sans-serif">8ч 40м</text>
+                  <text x="90" y="92" text-anchor="middle" fill="#7F1D1D" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">медиана (цель ≤15м)</text>
+                </svg>
+              </div>
+              <div class="sla-gauge-copy">
+                <span class="sla-gauge-copy__eyebrow">Заявка уходит в ночь</span>
+                <p>Лид с&nbsp;вебинара в&nbsp;20:00 получает живой ответ на&nbsp;следующее утро, когда интерес уже остыл.</p>
+              </div>
+            </div>
+
+            <div class="sla-bars">
+              <div class="sla-row">
+                <div class="sla-row__head"><span>Ответ за ≤ 15 минут</span><strong class="text-danger">6%</strong></div>
+                <div class="progress-track"><div class="progress-fill progress-fill--danger grow-bar" style="--w: 6%"></div></div>
+              </div>
+              <div class="sla-row">
+                <div class="sla-row__head"><span>Ответ за ≤ 3 рабочих часа</span><strong class="text-amber">34%</strong></div>
+                <div class="progress-track"><div class="progress-fill progress-fill--amber grow-bar" style="--w: 34%"></div></div>
+              </div>
+              <div class="sla-row">
+                <div class="sla-row__head"><span>На старте отвечает только бот</span><strong class="text-danger">65%</strong></div>
+                <div class="progress-track"><div class="progress-fill progress-fill--danger grow-bar" style="--w: 65%"></div></div>
+              </div>
+            </div>
+
+            <div class="quick-wins">
+              <span class="quick-wins__title">Быстрые правки за 7 дней (до завершения найма):</span>
+              <ul>
+                <li>Отдельная очередь CRM для <b>18 горячих/день</b> — без тупикового автоответа.</li>
+                <li>Обязательный перехват бота человеком за <b>≤ 15 мин</b> в окне <b>18:30–22:30</b>.</li>
+                <li>Оплата подрядчику с привязкой к SLA 15 мин на переходные 4–6 недель.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== БЛОК 5. РАСЧЁТ ШТАТА, СХЕМА СМЕН И СИМУЛЯТОР — Интерактив №3 ===================== -->
+    <section class="section section--tinted" id="staffing" aria-labelledby="staffing-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-eyebrow">04 · Расчёт собственного штата и графика</span>
+            <h2 id="staffing-title" class="section-title">8, 10 и 12 менеджеров: единая логика без противоречий</h2>
+          </div>
+        </div>
+
+        <div class="formula-row" data-reveal>
+          <div class="media-tile media-tile--formula" data-tilt>
+            <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/schedule.jpg" aria-hidden="true">
+              <source src="./assets/video/schedule.mp4" type="video/mp4">
+            </video>
+            <span class="flow-card__media-tag">7/7 · скользящий 5/2</span>
+            <div class="art-frame__glare" aria-hidden="true"></div>
+          </div>
+          <div class="formula-ribbon" aria-label="Базовая формула потребности">
+            <div class="formula-step"><span class="formula-step__label">Поток / день</span><strong>48 полезных ч</strong></div>
+            <span class="formula-op" aria-hidden="true">÷</span>
+            <div class="formula-step"><span class="formula-step__label">1 менеджер</span><strong>7 ч / смену</strong></div>
+            <span class="formula-op" aria-hidden="true">=</span>
+            <div class="formula-step formula-step--accent"><span class="formula-step__label">В смене / день</span><strong>6,86 ≈ 7 чел.</strong></div>
+            <span class="formula-op" aria-hidden="true">× 7 =</span>
+            <div class="formula-step"><span class="formula-step__label">За неделю</span><strong>336 ч · 48 смен</strong></div>
+          </div>
+        </div>
+
+        <div class="staff-tiers">
+          <article class="tier-card" data-reveal>
+            <div class="tier-card__top"><span class="tier-card__tag">1 · Расчётная база (6/1)</span><span class="badge badge--danger">0% резерва</span></div>
+            <div class="tier-card__num">8 <span>менеджеров</span></div>
+            <div class="tier-slots" aria-hidden="true">
+              <i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--danger"></i><i class="slot--empty"></i><i class="slot--empty"></i><i class="slot--empty"></i><i class="slot--empty"></i>
+            </div>
+            <div class="tier-card__formula">48 чел.-смен ÷ 6 смен = <strong>8,0</strong></div>
+            <p class="tier-card__desc">Ровно 336&nbsp;ч/нед (6,86 чел./день). Любой отпуск, больничный или запуск ломает SLA; 6/1 ведёт к&nbsp;текучке.</p>
+          </article>
+
+          <article class="tier-card" data-reveal>
+            <div class="tier-card__top"><span class="tier-card__tag">2 · Базовый штат (5/2)</span><span class="badge badge--amber">+4%, без отпусков</span></div>
+            <div class="tier-card__num">10 <span>менеджеров</span></div>
+            <div class="tier-slots" aria-hidden="true">
+              <i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--amber"></i><i class="slot--empty"></i><i class="slot--empty"></i>
+            </div>
+            <div class="tier-card__formula">48 ÷ 5 = 9,6 → <strong>10</strong> (8 × 6/5)</div>
+            <p class="tier-card__desc">Та же работа 336&nbsp;ч, но 5 смен вместо 6 (350&nbsp;ч/нед, 7,14 в смене). Не&nbsp;покрывает отпуска и&nbsp;больничные.</p>
+          </article>
+
+          <article class="tier-card tier-card--recommended" data-reveal>
+            <div class="tier-card__top"><span class="tier-card__tag">3 · Целевой штат (5/2)</span><span class="badge badge--ok">Рекомендация</span></div>
+            <div class="tier-card__num">12 <span>менеджеров</span></div>
+            <div class="tier-slots" aria-hidden="true">
+              <i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--cobalt"></i><i class="slot--emerald"></i><i class="slot--emerald"></i>
+            </div>
+            <div class="tier-card__formula">9,6 ÷ 0,85 явки = 11,3 → <strong>12</strong> (до 13)</div>
+            <p class="tier-card__desc">Резерв ~15% на отпуска/болезни: в&nbsp;смене <b>7,3&nbsp;чел.</b> (51&nbsp;ч/д). Схема смен: <b>2–3</b> чел. 10:00–19:00 + <b>5–6</b> чел. 14:00–23:00.</p>
+          </article>
+        </div>
+
+        <!-- ИНТЕРАКТИВ №3 -->
+        <div class="card card--elevated simulator" aria-labelledby="simulator-title" data-reveal>
+          <div class="simulator__head">
+            <div>
+              <h3 id="simulator-title" class="card__title">Сценарий: сколько менеджеров выводить в смену?</h3>
+              <p class="card__sub">Пересчёт от 48 полезных часов в день и потока августа (176 тёплых + 18 горячих)</p>
+            </div>
+            <div class="status-pill status-pill--balance" id="sim-status-pill" aria-live="polite">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              <span id="sim-status-text">Баланс</span>
+            </div>
+          </div>
+
+          <div class="shift-visual" id="sim-slots" aria-hidden="true"></div>
+
+          <div class="simulator__controls">
+            <div class="slider-block">
+              <div class="slider-block__top">
+                <label for="shift-slider" class="slider-block__label">Менеджеров в смене ежедневно</label>
+                <output for="shift-slider" id="shift-output" class="slider-block__value">7 чел.</output>
+              </div>
+              <input type="range" id="shift-slider" class="range-input" min="4" max="13" step="1" value="7" aria-valuemin="4" aria-valuemax="13" aria-valuenow="7">
+              <div class="slider-scale" aria-hidden="true"><span>4 · дефицит</span><span>7 · баланс</span><span>9+ · резерв</span><span>13</span></div>
+            </div>
+            <div class="preset-group" role="group" aria-label="Быстрые сценарии">
+              <button type="button" class="preset-btn" data-shift="5">Минимум (5)</button>
+              <button type="button" class="preset-btn is-active" data-shift="7">Баланс (7)</button>
+              <button type="button" class="preset-btn" data-shift="9">Резерв (9)</button>
+              <button type="button" class="preset-btn" data-shift="11">Запуск (11)</button>
+            </div>
+          </div>
+
+          <div class="capacity-meter" aria-live="polite">
+            <div class="capacity-meter__labels">
+              <span>Мощность смены: <strong id="sim-capacity-hours">49 ч/день</strong></span>
+              <span>Потребность: <strong>48 ч/день</strong> (<span id="sim-gap-hours">+1 ч запас</span>)</span>
+            </div>
+            <div class="capacity-meter__track">
+              <div class="capacity-meter__fill" id="sim-capacity-bar" style="width: 54%"></div>
+              <div class="capacity-meter__target" style="left: 52.7%" title="Потребность 48 полезных часов в день"><span>48 ч</span></div>
+            </div>
+          </div>
+
+          <div class="sim-metrics" aria-live="polite">
+            <div class="sim-metric"><span class="sim-metric__label">Нагрузка на 1 менеджера</span><strong class="sim-metric__val" id="sim-hours-per-rep">6,9 ч</strong><span class="sim-metric__sub" id="sim-util-pct">98% от нормы 7,0 ч</span></div>
+            <div class="sim-metric"><span class="sim-metric__label">Поток августа на 1 чел.</span><strong class="sim-metric__val" id="sim-leads-per-rep">25,1 + 2,6</strong><span class="sim-metric__sub">тёплых + горячих в смену</span></div>
+            <div class="sim-metric"><span class="sim-metric__label">Штат при 5/2 без резерва</span><strong class="sim-metric__val" id="sim-headcount-52">10 чел.</strong><span class="sim-metric__sub" id="sim-headcount-61">при 6/1: 9 чел.</span></div>
+            <div class="sim-metric"><span class="sim-metric__label">Штат при 5/2 с резервом</span><strong class="sim-metric__val" id="sim-headcount-reserve">12 чел.</strong><span class="sim-metric__sub">с учётом явки 85%</span></div>
+          </div>
+
+          <p class="simulator__verdict" id="sim-status-desc" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== БЛОК 6. РЕШЕНИЕ, KPI ПРИЁМКИ И ПЛАН НА ФОНЕ ВИДЕО ===================== -->
+    <section class="section" id="decision" aria-labelledby="decision-title">
+      <div class="container">
+        <div class="decision-x" data-reveal>
+          <video class="decision-x__video loop-video" autoplay muted loop playsinline preload="metadata" poster="./assets/poster/solution.jpg" aria-hidden="true">
+            <source src="./assets/video/solution.mp4" type="video/mp4">
+          </video>
+          <div class="decision-x__shade" aria-hidden="true"></div>
+
+          <div class="decision-x__content">
+            <div class="decision-x__head">
+              <div>
+                <span class="section-eyebrow section-eyebrow--light">05 · Управленческое решение и KPI приёмки</span>
+                <h2 id="decision-title" class="decision-x__title">Поэтапный переход на свой штат (12 чел.) за 6–8 недель</h2>
+              </div>
+              <button type="button" class="btn btn--light btn--lg" data-open-modal="recommendation">Показать рекомендацию</button>
+            </div>
+
+            <!-- Прикладная панель «Сейчас → Цель» для приёмки КД -->
+            <div class="target-kpis" aria-label="Контрольные KPI перехода: сейчас на аутсорсе против цели своего отдела">
+              <div class="target-kpi">
+                <span>1-е касание (горячие)</span>
+                <div class="target-kpi__delta"><s>8 ч 40 м</s> → <strong>≤ 15 мин</strong></div>
+              </div>
+              <div class="target-kpi">
+                <span>Ответ за ≤ 15 мин</span>
+                <div class="target-kpi__delta"><s>6%</s> → <strong>≥ 80%</strong></div>
+              </div>
+              <div class="target-kpi">
+                <span>Только автоответ</span>
+                <div class="target-kpi__delta"><s>65%</s> → <strong>0% (горячие)</strong></div>
+              </div>
+              <div class="target-kpi">
+                <span>Полезные ч / чел.</span>
+                <div class="target-kpi__delta"><s>6,2 ч</s> → <strong>7,0 ч (12 чел.)</strong></div>
+              </div>
+            </div>
+
+            <div class="roadmap">
+              <article class="roadmap-step">
+                <div class="roadmap-step__head"><span class="roadmap-step__num">01</span><span class="roadmap-step__badge">Недели 1–3</span></div>
+                <h3>Забрать горячий контур</h3>
+                <p>Нанять тимлида и 4–5 менеджеров в смену <b>14:00–23:00</b>. Отдать 100% горячих заявок (18/день, SLA ≤ 15 мин). Аутсорс временно держит тёплую базу.</p>
+              </article>
+              <article class="roadmap-step">
+                <div class="roadmap-step__head"><span class="roadmap-step__num">02</span><span class="roadmap-step__badge">Недели 4–6</span></div>
+                <h3>Выйти на 12 человек (5/2)</h3>
+                <p>Донабрать до 12 чел.: <b>2–3</b> в дневную (10:00–19:00) и <b>5–6</b> в вечернюю (14:00–23:00), в среднем <b>7,3</b> на линии. Отключить базовый аутсорс.</p>
+              </article>
+              <article class="roadmap-step">
+                <div class="roadmap-step__head"><span class="roadmap-step__num">03</span><span class="roadmap-step__badge">2 дня запуска</span></div>
+                <h3>Протокол пиков 420–690</h3>
+                <p>Сдвигом выходных выводить <b>10–11</b> своих менеджеров (70–77 ч/д). Первыми закрывать до <b>86 горячих</b>; хвост к 690 — точечным усилением на 48 ч.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>NovaSkill · Интерактивный отчёт для коммерческого директора</span>
+      <span>Данные кейса: июнь–август 2026 · 3D-вставки: Nano Banana</span>
+    </div>
+  </footer>
+
+  <!-- ===================== ИНТЕРАКТИВ №4: МОДАЛЬНОЕ ОКНО ===================== -->
+  <div class="modal" id="recommendation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__hero">
+        <video class="loop-video" autoplay muted loop playsinline preload="none" poster="./assets/poster/solution.jpg" aria-hidden="true">
+          <source src="./assets/video/solution.mp4" type="video/mp4">
+        </video>
+        <div class="modal__hero-shade" aria-hidden="true"></div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть окно">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal__head">
+        <div>
+          <span class="modal__eyebrow">Итоговая рекомендация · NovaSkill</span>
+          <h2 id="modal-title" class="modal__title">Создать свой отдел из 12 менеджеров (5/2) в 3 этапа</h2>
+        </div>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__summary-grid">
+          <div class="modal-stat"><span>Решение</span><strong>Инхаус, поэтапно</strong></div>
+          <div class="modal-stat"><span>Штат и смены</span><strong>12 чел. (5/2 · 14–23)</strong></div>
+          <div class="modal-stat"><span>Главный KPI</span><strong>SLA ≤ 15 мин</strong></div>
+        </div>
+        <ul class="modal__list">
+          <li><b>Факт по аутсорсу:</b> поток вырос вдвое (92 → 176 тёплых, 9 → 18 горячих/день), а подрядчик тратит 57 ч/д (+19% к нужным 48 ч) при медиане ответа 8 ч 40 мин, 6% за 15 мин и 65% автоответов.</li>
+          <li><b>Рычаг выручки:</b> горячие заявки платят в 6,1× чаще (43% vs 7%) и при 9,3% объёма дают ~39% оплат. Забирая их первыми вместе с окном 18:30–22:30 (плотность ×8,9), защищаем кассу в недели 1–3.</li>
+          <li><b>Согласованный штат:</b> 48 ч ÷ 7 ч = 6,86 в смене → 8 чел. при 6/1, 10 чел. при 5/2 без резерва и 12 чел. с явкой 85% (9,6 ÷ 0,85 = 11,3) — та же численность, что у подрядчика.</li>
+          <li><b>Пики запуска (2 дня, 420–690 лидов):</b> сдвиг выходных выводит 10–11 своих менеджеров, приоритет — до 86 горячих; внешнее усиление — только на 48 ч запуска.</li>
+        </ul>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" data-close-modal>Закрыть</button>
+        <button type="button" class="btn btn--primary" id="modal-jump-decision">К KPI и плану перехода ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./data.js"></script>
+  <script defer src="./sound.js"></script>
+  <script defer src="./motion.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
