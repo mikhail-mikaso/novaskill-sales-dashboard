@@ -38,8 +38,8 @@ const CONFIG = {
       'Для покрытия 48 полезных ч/день при графике 5/2 достаточно ядра из 12 штатных менеджеров (база 10 чел. + резерв при явке 85%) со схемой смен 10:00–19:00 и 14:00–23:00 под вечерний прайм 18:30–22:30 (плотность ×8,9), а 2-дневные пики запусков закрываются сдвигом выходных до 10–11 чел.',
     workTime: '~1,5 часа',
     tools:
-      'Antigravity (Gemini / Claude), Nano Banana (генерация 3D-иллюстраций), FFmpeg (бесшовные MP4-циклы), ' +
-      'HTML5 / CSS3 / Vanilla JS + SVG + Web Audio API (саундтрек и UI-звуки), ' +
+      'Antigravity (Gemini / Claude), Nano Banana (серия 3D-иллюстраций высокого разрешения), ' +
+      'HTML5 / CSS3 / Vanilla JS + SVG + 60fps GPU-анимации + Web Audio API (саундтрек и UI-звуки), ' +
       'Google Apps Script (24/7 webhook-сервер для Telegram-бота), Telegram Bot API, Google Sheets, GitHub Pages',
   },
 };
